@@ -1,0 +1,21 @@
+// Runtime model-fallback chain used by the opencode-runtime-fallback plugin.
+// When the selected model errors / is rate-limited, OpenCode walks this list.
+{
+  "enabled": true,
+  "fallback_models": [
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/hy4-flash-free",
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/subq-savant-1.4-free",
+    "opencode/nemotron-3.5-super-vl-free",
+    "opencode/big-pickle",
+    "opencode/flint-v1.1-free",
+    "opencode/iceman-free",
+    "opencode/muse-ember-1.1-free",
+    "opencode/nemotron-3.5-lightning-free"
+  ],
+  "cooldown_seconds": 60,
+  "timeout_seconds": 30,
+  "max_fallback_attempts": 9,
+  "notify_on_fallback": true
+}

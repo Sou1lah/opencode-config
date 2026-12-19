@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# local secrets - never commit
+secrets/*
+!secrets/README.md
+*.env
+service.json
+
+# logs and backups
+*.log
+*.bak
+*.bak.*

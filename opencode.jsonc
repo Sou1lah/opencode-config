@@ -1,0 +1,71 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-runtime-fallback"],
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          // Create ~/.config/opencode/secrets/github_token with your PAT.
+          "Authorization": "Bearer {file:~/.config/opencode/secrets/github_token}"
+        }
+      },
+      "supabase": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp"
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "zapier": {
+        "type": "remote",
+        "url": "https://mcp.zapier.com/api/v1/connect"
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp",
+        "oauth": {
+          // Fill in your own Figma OAuth app credentials.
+          "clientId": "<YOUR_FIGMA_CLIENT_ID>",
+          "clientSecret": "<YOUR_FIGMA_CLIENT_SECRET>",
+          "scope": "mcp:connect",
+          "redirectUri": "http://127.0.0.1:19876/callback"
+        }
+      },
+      "telegram": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/uvx",
+          "--from",
+          "git+https://github.com/lyduchuy1204/telegram-mcp-server",
+          "telegram-mcp"
+        ],
+        "environment": {
+          "TELEGRAM_MCP_MODE": "safe"
+        }
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "{env:HOME}",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "deskdive": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/deskdive",
+          "mcp"
+        ]
+      }
+    }
+  }
+}
